@@ -82,9 +82,14 @@ server.registerTool("get_card_image", {
   const card = boardById(store.load().boards, boardId).cards.find((item) => item.id === cardId);
   if (!card?.image) throw new Error("This card has no image.");
   const bundled = card.image === "images/coast.jpg";
-  const source = bundled
-    ? `data:image/jpeg;base64,${Buffer.from(await Bun.file(new URL("../view/images/coast.jpg", import.meta.url)).bytes()).toString("base64")}`
-    : store.readAsset(card.image);
+  let source: string | null;
+  if (bundled) {
+    const development = Bun.file(new URL("../view/images/coast.jpg", import.meta.url));
+    const photo = await development.exists() ? development : Bun.file(new URL("../views/board/images/coast.jpg", import.meta.url));
+    source = `data:image/jpeg;base64,${Buffer.from(await photo.bytes()).toString("base64")}`;
+  } else {
+    source = store.readAsset(card.image);
+  }
   const match = source && /^data:(image\/[^;]+);base64,(.+)$/.exec(source);
   if (!match) throw new Error("The image is missing.");
   return {

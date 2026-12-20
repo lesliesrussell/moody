@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+# Homebrew links this executable into bin. Resolve the link so the bundled
+# runtime and server are found even when invoked from another directory.
+script=$0
+while [ -L "$script" ]; do
+  directory=$(CDPATH='' cd -- "$(dirname "$script")" && pwd -P)
+  target=$(/usr/bin/readlink "$script")
+  case "$target" in
+    /*) script=$target ;;
+    *) script=$directory/$target ;;
+  esac
+done
+directory=$(CDPATH='' cd -- "$(dirname "$script")" && pwd -P)
+
+case "${1:-}" in
+  "") entry=index.js ;;
+  install-skill) entry=install-skill.js ;;
+  -h|--help)
+    printf '%s\n' 'Usage: moody-mcp [install-skill]' 'With no arguments, starts the local stdio MCP server.'
+    exit 0
+    ;;
+  *) printf '%s\n' 'Unknown argument. Run moody-mcp --help.' >&2; exit 2 ;;
+esac
+
+exec "$directory/../../../MacOS/bun" "$directory/$entry"

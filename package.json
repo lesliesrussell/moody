@@ -9,7 +9,8 @@
     "check": "tsc --noEmit",
     "mcp": "bun src/mcp/index.ts",
     "test": "bun test ./tests",
-    "install:skill": "bun scripts/install-skill.ts"
+    "install:skill": "bun scripts/install-skill.ts",
+    "package:macos": "bun run scripts/native.ts && electrobun build --env=stable && bun run scripts/package-macos.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

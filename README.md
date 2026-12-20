@@ -1,6 +1,6 @@
 # Moody
 
-Moody is a local macOS mood board for software and web design. It uses Bun and TypeScript with an Electrobun window and an AppKit screen color picker.
+Moody is a local macOS design board for software and web design. It uses Bun and TypeScript with an Electrobun window and an AppKit screen color picker.
 
 ## Run Moody
 
@@ -64,3 +64,24 @@ An agent can call `propose_cards` to send editable swatch, type, note, CSS, and 
 Use the icon at the top left of the canvas to toggle the workspace drawer. Shift-click two or more cards, then choose **Group**. Drag a group's heading to move its cards, or double-click the heading to rename it. Select grouped cards and choose **Remove from group** to detach them.
 
 To draw a reference link, drag from the dot on the right of one card to another card. You can also click the source dot and then click a target card, or select two cards and choose **Connect**. Select a connected card and use **Manage connections** to remove a link. Groups and links save with the board and are visible through MCP.
+
+## GitHub Pages
+
+The marketing site is in `docs/`. Preview it locally with `python3 -m http.server 8080 --directory docs`. To publish it from GitHub, set the repository’s Pages source to **Deploy from a branch** and choose the publishing branch and **/docs** folder. The site uses relative asset paths and needs no build step. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Package for Homebrew
+
+Build on a Mac with the target architecture and the Xcode Command Line Tools installed.
+
+```sh
+bun install --frozen-lockfile
+bun run package:macos
+```
+
+The build writes a versioned zip containing `Moody.app`, its SHA-256 checksum, and a local-test cask under `artifacts/homebrew/`. Moody needs macOS 14 or newer. It bundles its Bun runtime and MCP server. Chrome is needed for website capture.
+
+To test the local cask, put `artifacts/homebrew/local/Casks/moody.rb` in a local Git tap and install the fully qualified cask from that tap. Its download URL points to the archive in the build checkout. [Homebrew taps](https://docs.brew.sh/Taps)
+
+For a public release, build with `MOODY_SIGN_RELEASE=1` and the Developer ID and notarization credentials described in the Electrobun signing guide. Set `MOODY_GITHUB_REPOSITORY` to the GitHub `owner/repo` to generate the release cask at `artifacts/homebrew/tap/Casks/moody.rb`. Attach the signed archive to the matching `v<version>` GitHub release and put the generated cask in the public `homebrew-tap` repository. The generated cask targets the architecture of the archive it checksums. [Electrobun signing and notarization](https://docs.electrobun.dev/electrobun/guides/code-signing/)
+
+After publication, users can install with `brew install --cask <owner>/tap/moody`. Homebrew links a `moody-mcp` command they can register as a local stdio server. Use the absolute path printed by `command -v moody-mcp` for desktop clients. Run `moody-mcp install-skill` to install the packaged skill.
