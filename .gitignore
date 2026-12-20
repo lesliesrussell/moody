@@ -1,0 +1,9 @@
+node_modules/
+.electrobun/
+.hutch/
+.native/
+build/
+artifacts/
+.DS_Store
+
+.cottontail-tmp/

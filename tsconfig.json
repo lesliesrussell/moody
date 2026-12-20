@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "bun"
+    ],
+    "paths": {
+      "electrobun": [
+        "./.hutch/devkit/api/sdks/main/index.ts"
+      ],
+      "electrobun/main": [
+        "./.hutch/devkit/api/sdks/main/index.ts"
+      ],
+      "electrobun/view": [
+        "./.hutch/devkit/api/browser/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "scripts",
+    "*.config.ts",
+    "tests"
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' views: data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; font-src 'self' views:">
+  <title>Moody</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="titlebar electrobun-webkit-app-region-drag">
+    <div class="brand"><span class="brand-mark"><i aria-hidden="true" class="icon icon-layers"></i></span> moody<span class="brand-period">.</span></div>
+    <div class="board-header-row">
+      <h1><button id="board-name" type="button" data-action="rename-board" title="Double-click to rename" class="electrobun-webkit-app-region-no-drag"><span id="board-title"></span><i aria-hidden="true" class="icon icon-pencil"></i></button></h1>
+      <span id="board-count"></span>
+      <span id="saved" role="status">Opening workspace…</span>
+    </div>
+    <div class="window-actions electrobun-webkit-app-region-no-drag">
+      <button data-action="commands" aria-label="Command palette" title="Command palette (⌘K)"><span>Commands</span><kbd>⌘ K</kbd></button>
+      <button data-action="toggle-review" id="review-toggle" aria-label="Review proposals" aria-controls="review" aria-expanded="false" title="Review proposals"><i aria-hidden="true" class="icon icon-panel-right"></i><span>Review</span><b id="review-count" hidden></b></button>
+      <button data-action="screen" aria-label="Capture window" title="Capture window (⌘⇧8)"><i aria-hidden="true" class="icon icon-scan"></i> <span>Capture</span></button>
+      <button class="primary" data-action="add" aria-label="Add to board"><i aria-hidden="true" class="icon icon-plus"></i> <span>Add to board</span></button>
+    </div>
+  </header>
+  <aside class="sidebar" id="drawer" aria-label="Workspace drawer">
+    <div class="section-title"><span>Boards</span><button data-action="new-board" title="New board" aria-label="New board"><i aria-hidden="true" class="icon icon-plus"></i></button></div>
+    <nav id="boards" aria-label="Boards"></nav>
+    <div class="sidebar-rule"></div>
+    <div class="section-title"><span>Collect</span></div>
+    <nav id="collect" aria-label="Collect"></nav>
+    <button class="preferences" data-action="preferences" title="Workspace settings"><i aria-hidden="true" class="icon icon-settings-2"></i><span>Workspace settings</span></button>
+  </aside>
+  <main>
+    <section id="viewport" tabindex="-1" aria-label="Mood board canvas">
+      <div id="surface"></div>
+      <button class="drawer-toggle" data-action="drawer" id="drawer-toggle" aria-label="Toggle sidebar" aria-controls="drawer" aria-expanded="true" title="Toggle sidebar"><i aria-hidden="true" class="icon icon-panel-left"></i></button>
+      <div class="canvas-position" id="canvas-position" aria-hidden="true"></div>
+      <div id="empty" hidden>
+        <i aria-hidden="true" class="icon icon-layout-grid"></i>
+        <strong>Your board is empty</strong>
+        <span>Drop an image, paste a link, or add something to get started.</span>
+        <button class="primary" data-action="add" aria-label="Add to board"><i aria-hidden="true" class="icon icon-plus"></i> Add to board</button>
+      </div>
+      <div id="selection-tools" hidden></div>
+    </section>
+    <footer class="canvas-footer">
+      <div class="tools">
+        <button data-action="select" class="active-tool" aria-label="Select" title="Select (V)"><i aria-hidden="true" class="icon icon-mouse-pointer-2"></i></button>
+        <button data-action="pan" aria-label="Pan" title="Pan (H or Space)"><i aria-hidden="true" class="icon icon-hand"></i></button>
+        <span class="divider"></span>
+        <button data-action="eyedropper" aria-label="Screen eyedropper" title="Screen eyedropper"><i aria-hidden="true" class="icon icon-pipette"></i></button>
+      </div>
+      <span class="canvas-tip"><kbd>SPACE</kbd> drag to pan <span>·</span> <kbd>⌘ V</kbd> paste to collect</span>
+      <div class="tools zoom">
+        <button data-action="zoom-out" aria-label="Zoom out"><i aria-hidden="true" class="icon icon-minus"></i></button>
+        <button data-action="zoom-reset" id="zoom" title="Reset zoom">100%</button>
+        <button data-action="zoom-in" aria-label="Zoom in"><i aria-hidden="true" class="icon icon-plus"></i></button>
+        <span class="divider"></span>
+        <button data-action="fit" title="Fit board" aria-label="Fit board"><i aria-hidden="true" class="icon icon-maximize"></i></button>
+      </div>
+    </footer>
+  </main>
+  <aside id="review" aria-label="Proposal review" hidden>
+    <header><div><h2>Review</h2><p id="review-summary"></p></div><button class="square" data-action="toggle-review" aria-label="Close review"><i aria-hidden="true" class="icon icon-x"></i></button></header>
+    <div id="proposals"></div>
+  </aside>
+  <dialog id="editor"></dialog>
+  <dialog id="command-dialog" aria-labelledby="command-label">
+    <label id="command-label" for="command-search">Commands</label>
+    <input id="command-search" type="search" placeholder="Find a command or board…" autocomplete="off">
+    <div id="command-results"></div>
+  </dialog>
+  <input type="file" id="files" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple hidden>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

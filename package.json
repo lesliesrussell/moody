@@ -1,0 +1,23 @@
+{
+  "name": "moody",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run scripts/native.ts && electrobun build",
+    "start": "bun run scripts/native.ts && electrobun dev",
+    "check": "tsc --noEmit",
+    "mcp": "bun src/mcp/index.ts",
+    "test": "bun test ./tests",
+    "install:skill": "bun scripts/install-skill.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/bun": "^1.5.0",
+    "electrobun": "^2.0.8",
+    "lucide-static": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  }
+}
