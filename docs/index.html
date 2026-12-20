@@ -110,19 +110,19 @@
     <section id="start" class="start wrap" aria-labelledby="start-title">
       <div>
         <h2 id="start-title">Get Moody<br><em>running.</em></h2>
-        <p>From a local checkout on macOS with Bun and the Xcode Command Line Tools installed. Website capture also uses Google Chrome.</p>
+        <p>Install on Apple Silicon with Homebrew and the Xcode Command Line Tools. Website capture uses Google Chrome.</p>
         <a class="text-link repo-link" data-repo-link hidden>View the GitHub repository <span aria-hidden="true">↗</span></a>
       </div>
       <div class="setup">
         <div class="terminal">
-          <div class="terminal-bar"><span>TERMINAL / MOODY</span><button type="button" class="copy" data-copy="install-command" hidden>Copy</button></div>
-          <pre id="install-command"><code>bun install --frozen-lockfile
-bun start</code></pre>
+          <div class="terminal-bar"><span>TERMINAL / HOMEBREW</span><button type="button" class="copy" data-copy="install-command" hidden>Copy</button></div>
+          <pre id="install-command"><code>brew install lesliesrussell/tap/moody
+moody</code></pre>
         </div>
         <details id="mcp-setup">
           <summary>Connect an AI client</summary>
-          <p>Install the Moody skill from the checkout, then use the absolute path to Bun and to <code>src/mcp/index.ts</code> in your client’s local stdio MCP configuration.</p>
-          <pre><code>bun run install:skill</code></pre>
+          <p>Install the Moody skill, then use the absolute path from <code>command -v moody-mcp</code> as your client’s local stdio command.</p>
+          <pre><code>moody-mcp install-skill</code></pre>
           <a class="text-link" data-repo-link="setup" hidden>See client setup on GitHub <span aria-hidden="true">↗</span></a>
         </details>
         <span class="sr-only" id="copy-status" role="status"></span>

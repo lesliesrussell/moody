@@ -2,9 +2,20 @@
 
 Moody is a local macOS design board for software and web design. It uses Bun and TypeScript with an Electrobun window and an AppKit screen color picker.
 
-## Run Moody
+## Install with Homebrew
 
-Install Bun, Google Chrome, and the Xcode Command Line Tools, then run:
+On Apple Silicon, with the Xcode Command Line Tools installed:
+
+```sh
+brew install lesliesrussell/tap/moody
+moody
+```
+
+Homebrew builds the app locally. Run `moody-mcp install-skill` to install the skill, and use the absolute path from `command -v moody-mcp` as your client's stdio server command. Website capture uses Google Chrome.
+
+## Run from a checkout
+
+Install Bun and the Xcode Command Line Tools. Install Google Chrome for website capture, then run:
 
 ```sh
 bun install --frozen-lockfile
@@ -84,4 +95,4 @@ To test the local cask, put `artifacts/homebrew/local/Casks/moody.rb` in a local
 
 For a public release, build with `MOODY_SIGN_RELEASE=1` and the Developer ID and notarization credentials described in the Electrobun signing guide. Set `MOODY_GITHUB_REPOSITORY` to the GitHub `owner/repo` to generate the release cask at `artifacts/homebrew/tap/Casks/moody.rb`. Attach the signed archive to the matching `v<version>` GitHub release and put the generated cask in the public `homebrew-tap` repository. The generated cask targets the architecture of the archive it checksums. [Electrobun signing and notarization](https://docs.electrobun.dev/electrobun/guides/code-signing/)
 
-After publication, users can install with `brew install --cask <owner>/tap/moody`. Homebrew links a `moody-mcp` command they can register as a local stdio server. Use the absolute path printed by `command -v moody-mcp` for desktop clients. Run `moody-mcp install-skill` to install the packaged skill.
+The current public tap uses the source formula above. The cask template is available for a future signed binary release.
