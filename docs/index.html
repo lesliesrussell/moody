@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moody is a local macOS design board for designers. Capture what catches your eye, connect the dots, and let your AI read the same references.">
+  <meta name="theme-color" content="#fff0a8">
+  <title>Moody — The design board for curious people</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#top" aria-label="Moody home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>moody<span class="period">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#workbench">The workbench</a>
+        <a href="#agents">For agents</a>
+        <a class="nav-cta" href="#start">Run locally <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> NATIVE DESIGN BOARD FOR MAC</p>
+        <h1 id="hero-title">Good ideas<br>go <em>together.</em></h1>
+        <p class="intro">Collect what catches your eye. Arrange it on a freeform canvas. Give your AI the same references you’re looking at.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#start">Get Moody running <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#workbench">Explore the workbench <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <figure class="demo" aria-labelledby="demo-title">
+        <div class="demo-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <figcaption id="demo-title">Field Notes</figcaption>
+          <button class="reset" id="reset-board" type="button" hidden aria-label="Reset example board" title="Reset example board">↺</button>
+        </div>
+        <div class="demo-board" id="demo-board">
+          <span class="scribble" aria-hidden="true">follow the thread ↘</span>
+          <div class="wire" aria-hidden="true"></div>
+          <div class="specimen specimen-photo" aria-label="Pacific coastline reference">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="photo-print"><img src="./assets/coast.jpg" alt="Fog settles over a dark Pacific headland and white surf" width="1200" height="800" fetchpriority="high"></div>
+            <span class="caption">PACIFIC COASTLINE</span>
+          </div>
+          <div class="specimen specimen-type" aria-label="Georgia type specimen">
+            <span class="sample">Quiet<br>places<span>.</span></span>
+            <span class="caption">GEORGIA / TYPE</span>
+          </div>
+          <div class="specimen specimen-code" aria-label="CSS snippet">
+            <code>.surface {<br>&nbsp; border-radius: 12px;<br>}</code>
+            <span class="caption">CSS / SNIPPET</span>
+          </div>
+          <div class="specimen specimen-color" aria-label="Color swatches">
+            <div class="swatches"><i></i><i></i><i></i></div>
+            <span class="caption">PALETTE STUDY</span>
+          </div>
+          <span class="board-note" aria-hidden="true">↳ leave room to breathe</span>
+        </div>
+        <p class="demo-caption" id="demo-help" hidden>Try it. Drag a card or move it with the arrow keys.</p>
+      </figure>
+    </section>
+
+    <div class="materials" aria-label="Supported references">
+      <ul class="wrap"><li>Websites</li><li>Window captures</li><li>Images</li><li>Type specimens</li><li>Color swatches</li><li>CSS &amp; Sass</li></ul>
+    </div>
+
+    <section class="workbench wrap" id="workbench" aria-labelledby="workbench-title">
+      <h2 id="workbench-title">From first glance<br>to <em>“that’s it.”</em></h2>
+      <div class="features">
+        <article>
+          <div class="feature-art capture-art" aria-hidden="true"><span>⌘⇧8</span><i></i></div>
+          <h3>Catch it.</h3>
+          <p>Paste a URL for a website capture, grab an open window with <kbd>⌘⇧8</kbd>, or use the eyedropper to lift a color from anywhere on your screen.</p>
+        </article>
+        <article>
+          <div class="feature-art connect-art" aria-hidden="true"><i></i><i></i><span></span></div>
+          <h3>Connect it.</h3>
+          <p>Move and resize cards, frame related references in named groups, and draw links that show how ideas fit together.</p>
+        </article>
+        <article>
+          <div class="feature-art keep-art" aria-hidden="true"><i></i><span>Saved ✓</span></div>
+          <h3>Keep it.</h3>
+          <p>Boards and their images save on your Mac. Close the drawer to make space, pick a workspace mode, and come back to your boards whenever you need them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="agents" class="agent-section" aria-labelledby="agents-title">
+      <div class="wrap agent-inner">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> LOCAL MCP + AGENT SKILL</p>
+          <h2 id="agents-title">Give your AI<br>the good stuff.</h2>
+          <p>Codex, ChatGPT Desktop, Claude, and Hermes can read your boards, inspect actual screenshots, and work from the same palette and snippets. Proposed cards land in Review for you to edit, accept, or decline.</p>
+        </div>
+        <div class="agent-note">
+          <span class="tape" aria-hidden="true"></span>
+          <blockquote>“Open Field Notes, inspect the coastline, and suggest a palette for this project.”</blockquote>
+          <a class="text-link" href="#mcp-setup">Connect your agent <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="start wrap" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">Get Moody<br><em>running.</em></h2>
+        <p>From a local checkout on macOS with Bun and the Xcode Command Line Tools installed. Website capture also uses Google Chrome.</p>
+        <a class="text-link repo-link" data-repo-link hidden>View the GitHub repository <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="setup">
+        <div class="terminal">
+          <div class="terminal-bar"><span>TERMINAL / MOODY</span><button type="button" class="copy" data-copy="install-command" hidden>Copy</button></div>
+          <pre id="install-command"><code>bun install --frozen-lockfile
+bun start</code></pre>
+        </div>
+        <details id="mcp-setup">
+          <summary>Connect an AI client</summary>
+          <p>Install the Moody skill from the checkout, then use the absolute path to Bun and to <code>src/mcp/index.ts</code> in your client’s local stdio MCP configuration.</p>
+          <pre><code>bun run install:skill</code></pre>
+          <a class="text-link" data-repo-link="setup" hidden>See client setup on GitHub <span aria-hidden="true">↗</span></a>
+        </details>
+        <span class="sr-only" id="copy-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top">moody<span class="period">.</span></a>
+      <span>Built for software and web designers.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

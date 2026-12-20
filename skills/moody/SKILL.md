@@ -1,6 +1,6 @@
 ---
 name: moody
-description: Reads and builds visual mood boards in Moody using its MCP tools. Use when a user refers to a Moody board, asks to collect design references, wants to apply a board to a website or app, or asks to save screenshots, colors, typography, CSS, or Sass.
+description: Reads and builds visual design boards in Moody using its MCP tools. Use when a user refers to a Moody board, asks to collect design references, wants to apply a board to a website or app, or asks to save screenshots, colors, typography, CSS, or Sass.
 ---
 
 # Moody
